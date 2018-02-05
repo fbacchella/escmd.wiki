@@ -167,7 +167,7 @@ Used to add fields to an index.
 
 Example:
 ```
-./escmd index -n .monitoring-es-6-2018.02.01 addmapping -t doc -f /dev/fd/0 << __EOF__
+escmd index -n .monitoring-es-6-2018.02.01 addmapping -t doc -f /dev/fd/0 << __EOF__
 {
    "email": {
        "type": "keyword"
