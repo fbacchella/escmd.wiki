@@ -230,3 +230,12 @@ If a single settings is required, only it's value will be returned:
 $ escmd -c google.ini cluster readsettings -f cluster.routing.allocation.enable
 ALL
 ```
+
+#### writesettings
+
+    -p, --persistent      
+    -t, --transient       
+    -f SETTINGS_FILE_NAME, --settings_file=SETTINGS_FILE_NAME
+
+It take a sequence of `setting=value` that will be applied to each given index. If `--settings_file` is given, the
+settings applied will be taken from this json file.
