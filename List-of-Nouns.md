@@ -183,14 +183,12 @@ __EOF__
 Used to display settings.
 
     Options:
-      -h, --help       show this help message and exit
       -k, --only_keys  
       -p, --pretty     
       -f, --flat       
 
 It can take a path to sub-settings, for easier search. Without `--flat`, results are returned as a json object. With it,
-each value is returned flattened from start
-
+each value is returned flattened from start.
 For examples:
 
     $ escmd cluster readsettings -f | sort -V
@@ -217,3 +215,18 @@ For examples:
       }
     }
     transient: {}
+
+Individual settings can be extracted by given them flattened names.
+
+```
+$ escmd -c google.ini cluster readsettings -f node.name cluster.name
+cluster.name=docker-cluster
+node.name=m6iYEQD
+```
+
+If a single settings is required, only it's value will be returned:
+
+```
+$ escmd -c google.ini cluster readsettings -f cluster.routing.allocation.enable
+ALL
+```
