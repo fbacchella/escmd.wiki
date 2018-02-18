@@ -119,6 +119,7 @@ escmd task dump -p type
 
 ### index
 
+#### cat
 #### list
 #### reindex
 
